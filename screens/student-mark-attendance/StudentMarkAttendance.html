@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mark Attendance — CampusPulse Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="da37b4d27c72a458===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'primary-hover': '#202D5D',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'secondary-hover': '#0053DB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'background': '#F8FAFC',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#545F73',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'sidebar-active': '#202D5D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col pb-20">
+    <header class="bg-primary text-on-primary px-mobile-margin py-4">
+      <h1 class="font-headline text-headline-sm text-on-primary">Mark Attendance</h1>
+      <p class="text-body-sm text-primary-container">CS304 • Operating Systems • Room LH-206</p>
+    </header>
+
+    <main class="px-mobile-margin pt-4 flex flex-col gap-gutter-md">
+      <!-- Method Tabs (Geo-Fencing vs QR Code) -->
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-md bg-surface-subtle border border-border">
+        <button type="button" id="tab-geo" onclick="document.getElementById(&#39;panel-geo&#39;).hidden=false; document.getElementById(&#39;panel-qr&#39;).hidden=true; this.classList.add(&#39;bg-surface&#39;,&#39;text-secondary&#39;,&#39;shadow-sm&#39;); document.getElementById(&#39;tab-qr&#39;).classList.remove(&#39;bg-surface&#39;,&#39;text-secondary&#39;,&#39;shadow-sm&#39;);" class="py-2 rounded font-label text-label-md bg-surface text-secondary shadow-sm">Geo-Fencing</button>
+        <button type="button" id="tab-qr" onclick="document.getElementById(&#39;panel-qr&#39;).hidden=false; document.getElementById(&#39;panel-geo&#39;).hidden=true; this.classList.add(&#39;bg-surface&#39;,&#39;text-secondary&#39;,&#39;shadow-sm&#39;); document.getElementById(&#39;tab-geo&#39;).classList.remove(&#39;bg-surface&#39;,&#39;text-secondary&#39;,&#39;shadow-sm&#39;);" class="py-2 rounded font-label text-label-md text-on-surface-muted">QR Code Scan</button>
+      </div>
+
+      <!-- Option 1: Geo-Fencing Attendance -->
+      <section id="panel-geo" class="flex flex-col gap-gutter-md">
+        <div class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface">GPS Location Status</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]">check_circle</span>Inside Permitted Area
+            </span>
+          </div>
+
+          <div class="divide-y divide-border text-body-sm">
+            <div class="py-2 flex justify-between"><span class="text-on-surface-muted">Location Permission</span><span class="font-semibold text-on-success-container">Granted</span></div>
+            <div class="py-2 flex justify-between"><span class="text-on-surface-muted">Distance from Class</span><span class="font-mono font-semibold text-on-surface">14 meters</span></div>
+            <div class="py-2 flex justify-between"><span class="text-on-surface-muted">Allowed Radius</span><span class="font-mono text-on-surface">50 meters</span></div>
+            <div class="py-2 flex justify-between"><span class="text-on-surface-muted">GPS Accuracy</span><span class="font-mono text-on-surface">± 6m (High)</span></div>
+            <div class="py-2 flex justify-between"><span class="text-on-surface-muted">Time Remaining</span><span class="font-mono text-on-warning-container">07:42</span></div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-2">
+            <button type="button" class="w-full py-2.5 rounded border border-border-strong bg-surface text-on-surface font-label text-label-md">Verify Location Again</button>
+            <button type="button" onclick="document.getElementById(&#39;geo-success&#39;).hidden=false;" class="w-full py-3 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-secondary-hover">Mark Attendance</button>
+          </div>
+
+          <div id="geo-success" hidden class="p-3 rounded bg-success-container text-on-success-container flex items-center gap-2 text-body-sm">
+            <span class="material-symbols-outlined text-[18px]">verified</span>
+            <span>Server confirmed! Attendance marked Present at 11:04 AM.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Option 2: QR Code Attendance -->
+      <section id="panel-qr" hidden class="flex flex-col gap-gutter-md">
+        <div class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col items-center text-center gap-4">
+          <div class="w-full flex items-center justify-between text-body-sm">
+            <span class="text-on-surface-muted">Camera Permission</span>
+            <span class="font-semibold text-on-success-container">Active</span>
+          </div>
+
+          <!-- QR Scanning Frame -->
+          <div class="w-56 h-56 rounded-lg bg-primary flex items-center justify-center relative border-4 border-secondary">
+            <div class="w-40 h-40 border-2 border-dashed border-on-primary/70 rounded flex flex-col items-center justify-center gap-2 text-on-primary">
+              <span class="material-symbols-outlined text-[40px]">qr_code_scanner</span>
+              <span class="text-body-sm">Align QR in frame</span>
+            </div>
+          </div>
+
+          <div class="w-full bg-background border border-border rounded p-3 text-left text-body-sm">
+            <p class="font-label text-label-md text-on-surface">Session Scanned</p>
+            <p class="text-on-surface-muted">CS304 • Operating Systems • Prof. Meera Joshi</p>
+          </div>
+
+          <button type="button" class="w-full py-3 rounded bg-secondary text-on-secondary font-label text-label-lg">Confirm Attendance</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav aria-label="Student mobile navigation" class="fixed bottom-0 inset-x-0 bg-surface border-t border-border px-2 py-1.5 grid grid-cols-5 items-center z-30 shadow-md">
+      <a href="#home" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label text-label-sm">Home</span></a>
+      <a href="#attendance" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted"><span class="material-symbols-outlined text-[22px]">assignment_turned_in</span><span class="font-label text-label-sm">Attendance</span></a>
+      <a href="#mark" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-secondary"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">qr_code_scanner</span><span class="font-label text-label-sm">Mark</span></a>
+      <a href="#notifications" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="font-label text-label-sm">Alerts</span></a>
+      <a href="#profile" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted"><span class="material-symbols-outlined text-[22px]">person</span><span class="font-label text-label-sm">Profile</span></a>
+    </nav>
+  </div>
+
+
+</body></html>

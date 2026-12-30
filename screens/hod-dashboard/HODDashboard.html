@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOD Dashboard — CampusPulse Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="da37b4d27c72a458===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'primary-hover': '#202D5D',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'secondary-hover': '#0053DB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'background': '#F8FAFC',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#545F73',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'sidebar-active': '#202D5D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Navy HOD Sidebar (14 items) -->
+    <aside id="hod-sidebar" class="w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between border-r border-primary-hover">
+      <div class="flex flex-col">
+        <div class="h-16 px-4 flex items-center justify-between border-b border-on-primary/10">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary truncate">CampusPulse</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">HOD • CSE Dept</p>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="HOD navigation" class="p-3 flex flex-col gap-1">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-secondary text-on-secondary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="#faculty" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-sm">Faculty Management</span>
+          </a>
+          <a href="#students" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="body-sm">Student Management</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="body-sm">Subject Management</span>
+          </a>
+          <a href="#classes" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+            <span data-design-text-token="body-sm">Class / Division Management</span>
+          </a>
+          <a href="#timetable" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="body-sm">Timetable Management</span>
+          </a>
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="body-sm">Attendance Overview</span>
+          </a>
+          <a href="#faculty-records" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_ind</span>
+            <span data-design-text-token="body-sm">Faculty Attendance Records</span>
+          </a>
+          <a href="#student-records" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_turned_in</span>
+            <span data-design-text-token="body-sm">Student Attendance Records</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="body-sm">Attendance Reports</span>
+          </a>
+          <a href="#excel" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="body-sm">Excel Import / Export</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-on-primary/10 flex flex-col gap-1">
+        <a href="#profile" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span data-design-text-token="body-sm">Profile</span>
+        </a>
+        <a href="#logout" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="body-sm">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-border px-page-margin flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Toggle sidebar" onclick="document.getElementById(&#39;hod-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="p-2 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Department of Computer Science &amp; Engineering</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5 pl-2 border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">SN</div>
+            <div class="hidden sm:block">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Dr. Sunita Nair</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Head of Department (CSE)</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">CSE Department Overview</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Monitor faculty sessions, class attendance, and low-attendance alerts across B.Tech CSE</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface border border-border-strong text-on-surface font-label text-label-md hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Department Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 HOD KPI Cards -->
+        <section aria-label="Department overview cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-gutter-lg items-stretch">
+          <article class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Dept Students</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">720</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">6 Divisions (SY–BE)</span>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Dept Faculty</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">34</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">32 active today</span>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Subjects</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">28</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">18 Theory • 10 Labs</span>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Today&#39;s Attendance</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">91.2%</p>
+            <span data-design-text-token="label-sm" class="self-start px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">24 sessions</span>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Avg Attendance</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">88.7%</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Current semester</span>
+          </article>
+          <article class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Low Attendance</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-danger tabular-nums">18</p>
+            <span data-design-text-token="label-sm" class="self-start px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Below 75%</span>
+          </article>
+        </section>
+
+        <!-- Class-wise & Faculty-wise Breakdown -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <article class="lg:col-span-6 bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-4">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Class-wise Attendance (CSE)</h2>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">SY CSE • Div A</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">92.4%</span></div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle"><div class="h-full rounded-full bg-success" style="width: 92.4%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">SY CSE • Div B</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">88.1%</span></div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle"><div class="h-full rounded-full bg-secondary" style="width: 88.1%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">TY CSE • Div A</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">84.6%</span></div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle"><div class="h-full rounded-full bg-secondary" style="width: 84.6%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">BE CSE • Div A</span><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">78.2%</span></div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle"><div class="h-full rounded-full bg-warning" style="width: 78.2%;"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Low Attendance Students Alert Table -->
+          <article class="lg:col-span-6 bg-surface border border-border rounded-md shadow-sm overflow-hidden flex flex-col">
+            <header class="px-gutter-xl py-gutter-lg border-b border-border flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Low Attendance Students (&lt;75%)</h2>
+              <a href="#student-records" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:underline">View all 18</a>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-4 py-2.5 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Roll No</span></th>
+                    <th scope="col" class="px-4 py-2.5 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Student</span></th>
+                    <th scope="col" class="px-4 py-2.5 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Class</span></th>
+                    <th scope="col" class="px-4 py-2.5 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Overall</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr>
+                    <td class="px-4 py-2.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">CSE2419</span></td>
+                    <td class="px-4 py-2.5"><span data-design-text-token="body-sm" class="text-body-sm font-semibold text-on-surface">Rohan Kulkarni</span></td>
+                    <td class="px-4 py-2.5"><span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">SY CSE • A</span></td>
+                    <td class="px-4 py-2.5"><span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm tabular-nums">64.2%</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">CSE2442</span></td>
+                    <td class="px-4 py-2.5"><span data-design-text-token="body-sm" class="text-body-sm font-semibold text-on-surface">Sneha Patel</span></td>
+                    <td class="px-4 py-2.5"><span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">SY CSE • B</span></td>
+                    <td class="px-4 py-2.5"><span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm tabular-nums">68.5%</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">CSE2308</span></td>
+                    <td class="px-4 py-2.5"><span data-design-text-token="body-sm" class="text-body-sm font-semibold text-on-surface">Kabir Verma</span></td>
+                    <td class="px-4 py-2.5"><span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">TY CSE • A</span></td>
+                    <td class="px-4 py-2.5"><span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">72.0%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

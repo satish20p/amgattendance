@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Dashboard — CampusPulse Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="da37b4d27c72a458===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'primary-hover': '#202D5D',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'secondary-hover': '#0053DB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'background': '#F8FAFC',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#545F73',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'sidebar-active': '#202D5D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Navy Faculty Sidebar -->
+    <aside id="faculty-sidebar" class="w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between border-r border-primary-hover">
+      <div class="flex flex-col">
+        <div class="h-16 px-4 flex items-center justify-between border-b border-on-primary/10">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary truncate">CampusPulse</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Faculty Portal</p>
+            </div>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" onclick="document.getElementById(&#39;faculty-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="lg:hidden p-1.5 rounded text-primary-container hover:bg-sidebar-active">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Faculty Navigation (17 items) -->
+        <nav aria-label="Faculty navigation" class="p-3 flex flex-col gap-1">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-secondary text-on-secondary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="body-sm">My Subjects</span>
+          </a>
+          <a href="#classes" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="body-sm">My Classes</span>
+          </a>
+          <a href="#timetable" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="body-sm">Timetable</span>
+          </a>
+          <a href="#create-session" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="body-sm">Create Attendance Session</span>
+          </a>
+          <a href="#lecture-attendance" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cast_for_education</span>
+            <span data-design-text-token="body-sm">Lecture-wise Attendance</span>
+          </a>
+          <a href="#lab-attendance" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+            <span data-design-text-token="body-sm">Lab-wise Attendance</span>
+          </a>
+          <a href="#manual" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checklist</span>
+            <span data-design-text-token="body-sm">Manual Attendance</span>
+          </a>
+          <a href="#qr-attendance" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="body-sm">QR Code Attendance</span>
+          </a>
+          <a href="#geofence" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+            <span data-design-text-token="body-sm">Geo-Fencing Settings</span>
+          </a>
+          <a href="#history" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span data-design-text-token="body-sm">Attendance History</span>
+          </a>
+          <a href="#edit-attendance" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="body-sm">Edit Attendance</span>
+          </a>
+          <a href="#excel-import" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="body-sm">Excel Import Attendance</span>
+          </a>
+          <a href="#excel-template" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="body-sm">Download Excel Template</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="body-sm">Attendance Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-on-primary/10 flex flex-col gap-1">
+        <a href="#profile" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span data-design-text-token="body-sm">Profile</span>
+        </a>
+        <a href="#logout" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="body-sm">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface border-b border-border px-page-margin flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Toggle sidebar" onclick="document.getElementById(&#39;faculty-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="p-2 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Department of Computer Science &amp; Engineering</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Notifications" class="relative p-2 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-warning"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-md">MJ</div>
+            <div class="hidden sm:block">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Prof. Meera Joshi</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Assistant Professor</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-page-margin flex flex-col gap-gutter-xl">
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Welcome, Prof. Meera Joshi</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Monday, 28 Dec 2026 • You have 3 lectures and 1 lab scheduled today</p>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-secondary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Create Attendance Session</span>
+          </button>
+        </div>
+
+        <!-- 6 Faculty Overview Cards -->
+        <section aria-label="Faculty summary metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Assigned Subjects</span>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">menu_book</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">CS301, CS304, CS402, CS301L</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Assigned Classes</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">groups</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">6</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">SY &amp; TY B.Tech CSE</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Today&#39;s Lectures</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">cast_for_education</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">3</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">1 completed • 2 upcoming</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Today&#39;s Labs</span>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">science</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">1</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">02:00 PM • Lab-02</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Sessions</span>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">fact_check</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">142</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">89.6% avg attendance</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Pending Attendance</span>
+              <span class="material-symbols-outlined text-[18px] text-on-warning-container" aria-hidden="true">pending_actions</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">1</p>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="self-start inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Action Needed</span>
+            </span>
+          </article>
+        </section>
+
+        <!-- Quick Attendance Operations -->
+        <section aria-label="Quick attendance operations" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <a href="#qr-attendance" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm hover:border-secondary transition-colors duration-state-change flex items-center gap-3.5 h-full">
+            <div class="w-10 h-10 rounded bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_2</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">QR Code Attendance</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Start dynamic rotating QR</p>
+            </div>
+          </a>
+
+          <a href="#geofence" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm hover:border-secondary transition-colors duration-state-change flex items-center gap-3.5 h-full">
+            <div class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">my_location</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Geo-Fencing Setup</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Configure GPS &amp; 50m radius</p>
+            </div>
+          </a>
+
+          <a href="#manual" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm hover:border-secondary transition-colors duration-state-change flex items-center gap-3.5 h-full">
+            <div class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">checklist</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manual Attendance</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Mark roll-wise Present/Absent</p>
+            </div>
+          </a>
+
+          <a href="#excel-import" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm hover:border-secondary transition-colors duration-state-change flex items-center gap-3.5 h-full">
+            <div class="w-10 h-10 rounded bg-surface-subtle text-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Excel Import</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Bulk upload &amp; validate sheet</p>
+            </div>
+          </a>
+        </section>
+
+        <!-- Today's Schedule & Pending Action -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <article class="lg:col-span-8 bg-surface border border-border rounded-md shadow-sm overflow-hidden flex flex-col">
+            <header class="px-gutter-xl py-gutter-lg border-b border-border flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Today&#39;s Lecture &amp; Lab Schedule</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Launch or review attendance directly from your timetable</p>
+              </div>
+              <a href="#timetable" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:underline">Full timetable</a>
+            </header>
+
+            <div class="divide-y divide-border">
+              <div class="p-gutter-lg flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1.5 rounded bg-surface-subtle text-on-surface tabular-nums">09:00 AM</span>
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">CS301 • Data Structures (Lecture #14)</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">SY CSE • Div A • Room LH-204</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm">58 / 62 Present</span>
+                  </span>
+                  <button type="button" class="px-3 py-1.5 rounded border border-border-strong bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle">View</button>
+                </div>
+              </div>
+
+              <div class="p-gutter-lg flex flex-wrap items-center justify-between gap-4 bg-secondary-container/25">
+                <div class="flex items-center gap-3.5">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1.5 rounded bg-secondary text-on-secondary tabular-nums">11:00 AM</span>
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">CS304 • Operating Systems (Lecture #11)</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">SY CSE • Div B • Room LH-206</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm">Starting Now</span>
+                  </span>
+                  <button type="button" class="px-3 py-1.5 rounded bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-hover">Start Session</button>
+                </div>
+              </div>
+
+              <div class="p-gutter-lg flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1.5 rounded bg-surface-subtle text-on-surface tabular-nums">02:00 PM</span>
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">CS301L • Data Structures Lab (Batch B1)</p>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">SY CSE • Div A • Computer Lab-02</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm">Scheduled</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pending Attendance Reminder Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-4 bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                  <span data-design-text-token="label-sm">1 Pending Submission</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">CS402 • Cloud Computing</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">
+                Lecture #09 (27 Dec 2026, TY CSE Div A) was saved as a draft with 48/54 students marked. Finalize before HOD daily lock at 06:00 PM.
+              </p>
+            </div>
+            <footer class="pt-3 border-t border-border flex items-center justify-end gap-2">
+              <button type="button" class="px-3.5 py-2 rounded bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-hover">Finalize Attendance</button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — CampusPulse Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="da37b4d27c72a458===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'primary-hover': '#202D5D',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'secondary-hover': '#0053DB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'background': '#F8FAFC',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#545F73',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'sidebar-active': '#202D5D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col pb-20">
+    <header class="bg-primary text-on-primary px-mobile-margin pt-6 pb-8 flex flex-col items-center text-center gap-2">
+      <div class="w-20 h-20 rounded-full bg-secondary text-on-secondary border-4 border-on-primary/20 flex items-center justify-center font-headline text-headline-md">AD</div>
+      <h1 class="font-headline text-headline-sm text-on-primary">Aarav Deshmukh</h1>
+      <p class="font-mono text-mono-sm text-primary-container">Roll No: CSE2401 • EN202400104</p>
+    </header>
+
+    <main class="px-mobile-margin -mt-4 flex flex-col gap-gutter-md">
+      <!-- Read-only Academic Profile -->
+      <section class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm divide-y divide-border text-body-sm">
+        <div class="py-2.5 flex justify-between"><span class="text-on-surface-muted">Department</span><span class="font-semibold text-on-surface">Computer Science &amp; Engg</span></div>
+        <div class="py-2.5 flex justify-between"><span class="text-on-surface-muted">Course</span><span class="font-semibold text-on-surface">B.Tech CSE</span></div>
+        <div class="py-2.5 flex justify-between"><span class="text-on-surface-muted">Semester &amp; Division</span><span class="font-semibold text-on-surface">Sem IV • Div A</span></div>
+        <div class="py-2.5 flex justify-between"><span class="text-on-surface-muted">Institutional Email</span><span class="text-on-surface">aarav.d@sxit.edu</span></div>
+        <div class="py-2.5 flex justify-between"><span class="text-on-surface-muted">Contact</span><span class="font-mono text-on-surface">+91 98204 55120</span></div>
+      </section>
+
+      <p class="text-body-sm text-on-surface-muted px-1">Academic records are read-only. Contact the CSE Department office for corrections.</p>
+
+      <!-- Account Actions -->
+      <section class="flex flex-col gap-2.5">
+        <button type="button" class="w-full py-2.5 px-4 rounded-md bg-surface border border-border-strong text-on-surface font-label text-label-md flex items-center justify-between">
+          <span class="inline-flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">lock_reset</span>Change Password</span>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted">chevron_right</span>
+        </button>
+        <button type="button" class="w-full py-2.5 px-4 rounded-md bg-danger-container text-on-danger-container font-label text-label-md flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          <span>Logout</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav aria-label="Student mobile navigation" class="fixed bottom-0 inset-x-0 bg-surface border-t border-border px-2 py-1.5 grid grid-cols-5 items-center z-30 shadow-md">
+      <a href="#home" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label text-label-sm">Home</span></a>
+      <a href="#attendance" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted"><span class="material-symbols-outlined text-[22px]">assignment_turned_in</span><span class="font-label text-label-sm">Attendance</span></a>
+      <a href="#mark" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span class="font-label text-label-sm">Mark</span></a>
+      <a href="#notifications" class="flex flex-col items-center gap-0.5 py-1 text-on-surface-muted"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="font-label text-label-sm">Alerts</span></a>
+      <a href="#profile" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-secondary"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">person</span><span class="font-label text-label-sm">Profile</span></a>
+    </nav>
+  </div>
+
+
+</body></html>

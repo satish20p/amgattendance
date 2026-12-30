@@ -1,0 +1,6 @@
+{
+  "name": "AMG Attendance Management",
+  "description": "AMG Attendance Management full-stack portal for Ashokrao Mane Group of Institution with dynamic Admin, HOD, Faculty, and Student CRUD management, QR & Geo-Fence attendance, and Excel/PDF reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

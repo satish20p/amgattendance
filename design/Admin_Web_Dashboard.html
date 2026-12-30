@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — CampusPulse Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="da37b4d27c72a458===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'primary-hover': '#202D5D',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'secondary-hover': '#0053DB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'background': '#F8FAFC',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#545F73',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'sidebar-active': '#202D5D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Persistent Navy Admin Sidebar -->
+    <aside id="admin-sidebar" class="w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between border-r border-primary-hover">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-4 flex items-center justify-between border-b border-on-primary/10">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary truncate">CampusPulse</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Admin Console</p>
+            </div>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" onclick="document.getElementById(&#39;admin-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="lg:hidden p-1.5 rounded text-primary-container hover:bg-sidebar-active">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Admin Navigation (18 items) -->
+        <nav aria-label="Admin navigation" class="p-3 flex flex-col gap-1">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-secondary text-on-secondary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="#users" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="body-sm">User Management</span>
+          </a>
+          <a href="#departments" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+            <span data-design-text-token="body-sm">Department Management</span>
+          </a>
+          <a href="#academic-years" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="body-sm">Academic Year Management</span>
+          </a>
+          <a href="#semesters" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">date_range</span>
+            <span data-design-text-token="body-sm">Semester Management</span>
+          </a>
+          <a href="#classes" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+            <span data-design-text-token="body-sm">Class / Division Management</span>
+          </a>
+          <a href="#students" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="body-sm">Student Management</span>
+          </a>
+          <a href="#faculty" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-sm">Faculty Management</span>
+          </a>
+          <a href="#hods" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">supervisor_account</span>
+            <span data-design-text-token="body-sm">HOD Management</span>
+          </a>
+          <a href="#subjects" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="body-sm">Subject Management</span>
+          </a>
+          <a href="#courses" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">library_books</span>
+            <span data-design-text-token="body-sm">Course Management</span>
+          </a>
+          <a href="#timetable" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="body-sm">Timetable Management</span>
+          </a>
+          <a href="#attendance" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="body-sm">Attendance Management</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="body-sm">Attendance Reports</span>
+          </a>
+          <a href="#excel" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="body-sm">Excel Import / Export</span>
+          </a>
+          <a href="#config" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-sm">System Configuration</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-on-primary/10 flex flex-col gap-1">
+        <a href="#profile" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span data-design-text-token="body-sm">Profile</span>
+        </a>
+        <a href="#logout" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="body-sm">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Navigation Bar -->
+      <header class="h-16 bg-surface border-b border-border px-page-margin flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Toggle sidebar" onclick="document.getElementById(&#39;admin-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="p-2 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="relative hidden sm:block w-72">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search students, faculty, sessions..." class="w-full pl-9 pr-3 py-1.5 rounded bg-background border border-border text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-secondary focus:ring-1 focus:ring-secondary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-subtle border border-border text-body-sm text-on-surface">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">AY 2026–27 • Odd Sem</span>
+          </span>
+          <button type="button" aria-label="Notifications" class="relative p-2 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">RK</div>
+            <div class="hidden sm:block">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Dr. Rajesh Kulkarni</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">System Administrator</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="p-page-margin flex flex-col gap-gutter-xl">
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Admin Attendance Overview</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Institution-wide attendance metrics for Monday, 28 Dec 2026</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface border border-border-strong text-on-surface font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Export Summary</span>
+            </button>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md">Generate Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Overview KPI Cards -->
+        <section aria-label="Institution overview metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Students</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">groups</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4,820</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Across 24 divisions</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Faculty</span>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">badge</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">218</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">196 active today</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Departments</span>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">apartment</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">8</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">All HODs assigned</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Subjects</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">menu_book</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">164</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">112 Theory • 52 Labs</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Sessions</span>
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">event_available</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">12,480</p>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">142 held today</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Today&#39;s Attendance</span>
+              <span class="material-symbols-outlined text-[18px] text-on-success-container" aria-hidden="true">check_circle</span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">88.4%</p>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="self-start inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">+1.8% vs last Mon</span>
+            </span>
+          </article>
+        </section>
+
+        <!-- Row 2: Daily Trend + Present vs Absent -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Daily Attendance Trend -->
+          <article class="lg:col-span-8 bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Daily Attendance Trend</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">7-day institution attendance percentage across all lectures and labs</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted">22 Dec – 28 Dec</span>
+            </header>
+
+            <div class="w-full h-52 flex flex-col justify-end">
+              <svg viewBox="0 0 600 180" class="w-full h-full overflow-visible" role="img" aria-label="Daily attendance trend line chart from 84% to 88.4%">
+                <line x1="0" y1="30" x2="600" y2="30" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="80" x2="600" y2="80" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+                <line x1="0" y1="130" x2="600" y2="130" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+                <path d="M 30 95 L 125 82 L 220 90 L 315 65 L 410 72 L 505 55 L 575 48 L 575 155 L 30 155 Z" fill="#EEF0FF"></path>
+                <path d="M 30 95 L 125 82 L 220 90 L 315 65 L 410 72 L 505 55 L 575 48" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="30" cy="95" r="4.5" fill="#172554"></circle>
+                <circle cx="125" cy="82" r="4.5" fill="#172554"></circle>
+                <circle cx="220" cy="90" r="4.5" fill="#172554"></circle>
+                <circle cx="315" cy="65" r="4.5" fill="#172554"></circle>
+                <circle cx="410" cy="72" r="4.5" fill="#172554"></circle>
+                <circle cx="505" cy="55" r="4.5" fill="#172554"></circle>
+                <circle cx="575" cy="48" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"></circle>
+              </svg>
+              <div class="grid grid-cols-7 text-center pt-2 border-t border-border">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Mon</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Tue</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Wed</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Thu</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fri</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sat</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Today</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Present vs Absent Statistics -->
+          <article class="lg:col-span-4 bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-4">
+            <header>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Present vs Absent</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Today&#39;s 4,820 enrolled student slots</p>
+            </header>
+
+            <div class="flex items-center justify-center py-2">
+              <div class="relative w-36 h-36 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90" role="img" aria-label="88.4% Present, 9.2% Absent, 2.4% Pending">
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="#F1F5F9" stroke-width="14"></circle>
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="#16A34A" stroke-width="14" stroke-dasharray="266.6 301.6" stroke-linecap="butt"></circle>
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="#DC2626" stroke-width="14" stroke-dasharray="27.7 301.6" stroke-dashoffset="-266.6"></circle>
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="#F59E0B" stroke-width="14" stroke-dasharray="7.3 301.6" stroke-dashoffset="-294.3"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">88.4%</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Present</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-2 border-t border-border">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">Present</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">4,261 (88.4%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-danger"></span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">Absent</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">443 (9.2%)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">Pending Verification</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">116 (2.4%)</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Row 3: Department-wise Percentage + Monthly Overview -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Department-wise Attendance -->
+          <article class="lg:col-span-6 bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-4">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Department-wise Attendance</h2>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Current semester average across academic departments</p>
+              </div>
+            </header>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Computer Science &amp; Engg</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">91.2%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-success" style="width: 91.2%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Information Technology</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">89.6%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-success" style="width: 89.6%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Electronics &amp; Comm.</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">85.4%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary" style="width: 85.4%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">AI &amp; Data Science</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">84.1%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary" style="width: 84.1%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-body-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mechanical Engineering</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">77.8%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 77.8%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Monthly Attendance Overview -->
+          <article class="lg:col-span-6 bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col justify-between gap-4">
+            <header>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Monthly Attendance Overview</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Jul – Dec 2026 monthly average vs 75% threshold</p>
+            </header>
+
+            <div class="grid grid-cols-6 gap-3 items-end h-44 pt-4 border-b border-border pb-2">
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">83%</span>
+                <div class="w-full max-w-[36px] rounded-t bg-primary" style="height: 75%;"></div>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">86%</span>
+                <div class="w-full max-w-[36px] rounded-t bg-primary" style="height: 82%;"></div>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">84%</span>
+                <div class="w-full max-w-[36px] rounded-t bg-primary" style="height: 78%;"></div>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">89%</span>
+                <div class="w-full max-w-[36px] rounded-t bg-secondary" style="height: 88%;"></div>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">87%</span>
+                <div class="w-full max-w-[36px] rounded-t bg-primary" style="height: 84%;"></div>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">88%</span>
+                <div class="w-full max-w-[36px] rounded-t bg-secondary" style="height: 87%;"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-6 text-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Jul</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Aug</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sep</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Oct</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Nov</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Dec</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Row 4: Recent Attendance Activities -->
+        <section class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+          <header class="px-gutter-xl py-gutter-lg border-b border-border flex items-center justify-between gap-4">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Recent Attendance Activities</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Latest completed and active sessions across departments</p>
+            </div>
+            <a href="#attendance" data-design-text-token="label-md" class="font-label text-label-md text-secondary hover:underline">View all sessions</a>
+          </header>
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Subject &amp; Type</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Faculty</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Class / Div</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Method</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Attendance</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">CS301 • Data Structures (Lecture #14)</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="text-body-md text-on-surface">Prof. Meera Joshi</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="text-body-md text-on-surface-muted">SY CSE • Div A</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">QR + Geo-Fence</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">58 / 62 (93.5%)</span></td>
+                  <td class="px-4 py-3"><span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span><span data-design-text-token="label-sm">Completed</span></span></td>
+                </tr>
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">EC204 • Digital Logic Lab (Lab #06)</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="text-body-md text-on-surface">Prof. Vikram Rao</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="text-body-md text-on-surface-muted">SY ECE • Div B</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">QR Code</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">26 / 30 (86.7%)</span></td>
+                  <td class="px-4 py-3"><span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span><span data-design-text-token="label-sm">In Progress</span></span></td>
+                </tr>
+                <tr class="hover:bg-background transition-colors duration-state-change">
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">ME302 • Thermodynamics (Lecture #19)</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="text-body-md text-on-surface">Dr. Anil Deshpande</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="body-md" class="text-body-md text-on-surface-muted">TY Mech • Div A</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-subtle text-on-surface font-label text-label-sm">Manual</span></td>
+                  <td class="px-4 py-3"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">44 / 60 (73.3%)</span></td>
+                  <td class="px-4 py-3"><span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span><span data-design-text-token="label-sm">Completed</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

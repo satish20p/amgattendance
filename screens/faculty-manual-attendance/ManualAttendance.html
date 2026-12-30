@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual Attendance — CampusPulse Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="da37b4d27c72a458===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'primary-hover': '#202D5D',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'secondary-hover': '#0053DB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'background': '#F8FAFC',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#545F73',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'sidebar-active': '#202D5D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <aside class="w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between border-r border-primary-hover">
+      <div class="flex flex-col">
+        <div class="h-16 px-4 flex items-center gap-2.5 border-b border-on-primary/10">
+          <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">school</span></div>
+          <div><p class="font-label text-label-lg text-on-primary">CampusPulse</p><p class="font-label text-label-sm text-primary-container">Faculty Portal</p></div>
+        </div>
+        <nav aria-label="Faculty navigation" class="p-3 flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a>
+          <a href="#create-session" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Create Attendance Session</span></a>
+          <a href="#qr-attendance" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">qr_code_2</span><span>QR Code Attendance</span></a>
+          <a href="#manual" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-secondary text-on-secondary font-label text-label-md"><span class="material-symbols-outlined text-[18px]">checklist</span><span>Manual Attendance</span></a>
+          <a href="#history" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">history</span><span>Attendance History</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-border px-page-margin flex items-center justify-between">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">CS301 • Data Structures • Lecture #14 • SY CSE Div A</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Prof. Meera Joshi</span>
+      </header>
+
+      <main class="p-page-margin flex flex-col gap-gutter-lg">
+        <!-- Summary Strip -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <div class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm">
+            <span class="font-label text-label-md text-on-surface-muted">Total Students</span>
+            <p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">62</p>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm">
+            <span class="font-label text-label-md text-on-success-container">Present Count</span>
+            <p class="font-headline text-headline-md text-on-success-container tabular-nums mt-1">58</p>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm">
+            <span class="font-label text-label-md text-on-danger-container">Absent Count</span>
+            <p class="font-headline text-headline-md text-on-danger-container tabular-nums mt-1">4</p>
+          </div>
+          <div class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm">
+            <span class="font-label text-label-md text-secondary">Attendance %</span>
+            <p class="font-headline text-headline-md text-secondary tabular-nums mt-1">93.5%</p>
+          </div>
+        </section>
+
+        <!-- Search & Bulk Actions -->
+        <section class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative w-64">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2">search</span>
+              <input type="search" placeholder="Search student name..." class="w-full pl-9 pr-3 py-2 rounded bg-background border border-border text-body-sm">
+            </div>
+            <input type="text" placeholder="Filter by Roll No (e.g., CSE24)" class="px-3 py-2 rounded bg-background border border-border text-body-sm font-mono w-56">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="px-3.5 py-2 rounded bg-success-container text-on-success-container font-label text-label-md hover:opacity-90">Select All Present</button>
+            <button type="button" class="px-3.5 py-2 rounded bg-danger-container text-on-danger-container font-label text-label-md hover:opacity-90">Mark All Absent</button>
+          </div>
+        </section>
+
+        <!-- Manual Attendance Roster Table -->
+        <section data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span class="font-label text-label-md">Roll Number</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span class="font-label text-label-md">Student</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span class="font-label text-label-md">Enrollment No</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase"><span class="font-label text-label-md">Status</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-muted uppercase text-right"><span class="font-label text-label-md">Action (Present / Absent)</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-background">
+                  <td class="px-4 py-3 font-mono text-mono-md text-on-surface">CSE2401</td>
+                  <td class="px-4 py-3"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-label text-label-sm">AD</div><span class="text-body-md font-semibold text-on-surface">Aarav Deshmukh</span></div></td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">EN202400104</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">check_circle</span>Present</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="inline-flex items-center gap-4">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="s1" checked class="text-success focus:ring-success"><span class="text-body-sm text-on-success-container font-semibold">Present</span></label>
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="s1" class="text-danger focus:ring-danger"><span class="text-body-sm text-on-surface-muted">Absent</span></label>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-background">
+                  <td class="px-4 py-3 font-mono text-mono-md text-on-surface">CSE2402</td>
+                  <td class="px-4 py-3"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-label text-label-sm">PN</div><span class="text-body-md font-semibold text-on-surface">Priya Nair</span></div></td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">EN202400105</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">check_circle</span>Present</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="inline-flex items-center gap-4">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="s2" checked class="text-success focus:ring-success"><span class="text-body-sm text-on-success-container font-semibold">Present</span></label>
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="s2" class="text-danger focus:ring-danger"><span class="text-body-sm text-on-surface-muted">Absent</span></label>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="bg-danger-container/25 hover:bg-danger-container/40">
+                  <td class="px-4 py-3 font-mono text-mono-md text-on-surface">CSE2403</td>
+                  <td class="px-4 py-3"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center font-label text-label-sm">RK</div><span class="text-body-md font-semibold text-on-surface">Rohan Kulkarni</span></div></td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">EN202400106</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">cancel</span>Absent</span></td>
+                  <td class="px-4 py-3 text-right">
+                    <div class="inline-flex items-center gap-4">
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="s3" class="text-success focus:ring-success"><span class="text-body-sm text-on-surface-muted">Present</span></label>
+                      <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="s3" checked class="text-danger focus:ring-danger"><span class="text-body-sm text-on-danger-container font-semibold">Absent</span></label>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-4 py-3 border-t border-border flex items-center justify-end gap-3 bg-surface">
+            <button type="button" class="px-4 py-2 rounded border border-border-strong bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle">Save Attendance</button>
+            <button type="button" class="px-5 py-2 rounded bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-hover">Submit Attendance</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

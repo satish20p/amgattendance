@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geo-Fencing Configuration — CampusPulse Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="da37b4d27c72a458===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'primary-hover': '#202D5D',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'secondary-hover': '#0053DB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'background': '#F8FAFC',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#545F73',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'sidebar-active': '#202D5D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <aside class="w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between border-r border-primary-hover">
+      <div class="flex flex-col">
+        <div class="h-16 px-4 flex items-center gap-2.5 border-b border-on-primary/10">
+          <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">school</span></div>
+          <div><p class="font-label text-label-lg text-on-primary">CampusPulse</p><p class="font-label text-label-sm text-primary-container">Faculty Portal</p></div>
+        </div>
+        <nav aria-label="Faculty navigation" class="p-3 flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a>
+          <a href="#create-session" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Create Attendance Session</span></a>
+          <a href="#qr-attendance" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">qr_code_2</span><span>QR Code Attendance</span></a>
+          <a href="#geofence" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-secondary text-on-secondary font-label text-label-md"><span class="material-symbols-outlined text-[18px]">my_location</span><span>Geo-Fencing Settings</span></a>
+          <a href="#manual" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">checklist</span><span>Manual Attendance</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-border px-page-margin flex items-center justify-between">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">GPS Classroom Perimeter • CS301 Data Structures</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Prof. Meera Joshi</span>
+      </header>
+
+      <main class="p-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Geo-Fencing Configuration</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Set classroom GPS coordinates, permitted attendance radius, and accuracy threshold</p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded bg-surface border border-border cursor-pointer">
+            <input type="checkbox" checked class="rounded text-secondary focus:ring-secondary">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Geo-Fencing Enabled</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Interactive Campus Map Placeholder -->
+          <section class="lg:col-span-7 bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Lecture Hall Geofence Zone</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Radius: 50m</span>
+            </div>
+            <div class="relative w-full h-96 rounded bg-surface-subtle border border-border overflow-hidden flex items-center justify-center">
+              <!-- Clean Campus Grid Map SVG with Circular Geofence -->
+              <svg viewBox="0 0 600 380" class="w-full h-full" role="img" aria-label="Campus map showing 50 meter circular geofence around Lecture Hall 204">
+                <rect width="600" height="380" fill="#F1F5F9"></rect>
+                <path d="M0 95 H600 M0 190 H600 M0 285 H600 M150 0 V380 M300 0 V380 M450 0 V380" stroke="#E2E8F0" stroke-width="2"></path>
+                <rect x="210" y="130" width="180" height="120" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"></rect>
+                <text x="300" y="228" text-anchor="middle" fill="#545F73" font-size="12" font-family="Instrument Sans">Academic Block B • LH-204</text>
+                <!-- Circular Geofence -->
+                <circle cx="300" cy="180" r="105" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 4"></circle>
+                <!-- Center Pin -->
+                <circle cx="300" cy="180" r="10" fill="#172554" stroke="#FFFFFF" stroke-width="3"></circle>
+              </svg>
+              <div class="absolute bottom-3 left-3 bg-surface border border-border rounded px-3 py-1.5 shadow-sm flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">my_location</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">19.0760° N, 72.8777° E</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Coordinates & Timing Parameters -->
+          <form class="lg:col-span-5 bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-4" onsubmit="event.preventDefault();">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Location &amp; Boundary Rules</h2>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Lecture Location</span>
+              <input type="text" value="Academic Block B — Room LH-204" class="px-3 py-2 rounded border border-border-strong text-body-sm">
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Latitude</span>
+                <input type="text" value="19.076090" class="px-3 py-2 rounded border border-border-strong text-body-sm font-mono">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Longitude</span>
+                <input type="text" value="72.877710" class="px-3 py-2 rounded border border-border-strong text-body-sm font-mono">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Allowed Radius (meters)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">50 m</span>
+              </div>
+              <input type="range" min="15" max="150" value="50" class="w-full accent-secondary">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md">GPS Accuracy Requirement</span>
+              <select class="px-3 py-2 rounded border border-border-strong text-body-sm">
+                <option>High Accuracy (≤ 15m)</option>
+                <option>Balanced (≤ 30m)</option>
+              </select>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Start Time</span>
+                <input type="time" value="11:00" class="px-3 py-2 rounded border border-border-strong text-body-sm font-mono">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md">End Time</span>
+                <input type="time" value="12:00" class="px-3 py-2 rounded border border-border-strong text-body-sm font-mono">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Student Attendance Time Limit (mins)</span>
+              <input type="number" value="10" class="px-3 py-2 rounded border border-border-strong text-body-sm font-mono">
+            </label>
+            <div class="pt-2 flex justify-end">
+              <button type="submit" class="w-full px-4 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-hover">Save Configuration</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

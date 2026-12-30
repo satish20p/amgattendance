@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Attendance — CampusPulse Attendance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="da37b4d27c72a458===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'primary-hover': '#202D5D',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002A78',
+        'secondary-hover': '#0053DB',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#690005',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'background': '#F8FAFC',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#545F73',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'sidebar-active': '#202D5D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'mobile-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <aside class="w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between border-r border-primary-hover">
+      <div class="flex flex-col">
+        <div class="h-16 px-4 flex items-center gap-2.5 border-b border-on-primary/10">
+          <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">school</span></div>
+          <div><p class="font-label text-label-lg text-on-primary">CampusPulse</p><p class="font-label text-label-sm text-primary-container">Faculty Portal</p></div>
+        </div>
+        <nav aria-label="Faculty navigation" class="p-3 flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a>
+          <a href="#create-session" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Create Attendance Session</span></a>
+          <a href="#qr-attendance" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-secondary text-on-secondary font-label text-label-md"><span class="material-symbols-outlined text-[18px]">qr_code_2</span><span>QR Code Attendance</span></a>
+          <a href="#geofence" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">my_location</span><span>Geo-Fencing Settings</span></a>
+          <a href="#manual" class="flex items-center gap-3 px-3 py-2 rounded text-primary-container hover:bg-sidebar-active font-body text-body-sm"><span class="material-symbols-outlined text-[18px]">checklist</span><span>Manual Attendance</span></a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-border px-page-margin flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Live Session Active</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">CS304 • Operating Systems (Lecture #11)</span>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Prof. Meera Joshi</span>
+      </header>
+
+      <main class="p-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Large Dynamic QR Code Display -->
+        <section class="lg:col-span-6 bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col items-center text-center gap-5">
+          <div class="w-full flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Dynamic Encrypted Token</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md px-2.5 py-1 rounded bg-warning-container text-on-warning-container tabular-nums">Refreshes in 12s</span>
+          </div>
+
+          <!-- Crisp SVG QR Code Matrix -->
+          <div class="p-5 bg-surface border-2 border-primary rounded-lg shadow-sm">
+            <svg viewBox="0 0 220 220" class="w-64 h-64" role="img" aria-label="Dynamic QR code for Operating Systems attendance">
+              <rect width="220" height="220" fill="#FFFFFF"></rect>
+              <!-- Finder patterns -->
+              <rect x="12" y="12" width="56" height="56" rx="4" fill="none" stroke="#172554" stroke-width="8"></rect>
+              <rect x="28" y="28" width="24" height="24" rx="2" fill="#172554"></rect>
+              <rect x="152" y="12" width="56" height="56" rx="4" fill="none" stroke="#172554" stroke-width="8"></rect>
+              <rect x="168" y="28" width="24" height="24" rx="2" fill="#172554"></rect>
+              <rect x="12" y="152" width="56" height="56" rx="4" fill="none" stroke="#172554" stroke-width="8"></rect>
+              <rect x="28" y="168" width="24" height="24" rx="2" fill="#172554"></rect>
+              <!-- Data modules -->
+              <path d="M84 16h12v12H84zM108 16h12v12h-12zM132 16h12v12h-12zM84 40h24v12H84zM120 40h12v24h-12zM84 64h12v12H84zM16 84h24v12H16zM52 84h24v12H52zM96 84h28v28H96zM136 84h12v24h-12zM160 84h24v12h-24zM196 84h12v24h-12zM16 112h12v24H16zM40 112h24v12H40zM76 112h12v24H76zM136 120h24v12h-24zM172 112h12v24h-12zM84 148h12v24H84zM112 148h24v12h-24zM148 148h24v24h-24zM184 148h24v12h-24zM84 184h24v12H84zM120 172h12v24h-12zM148 184h12v24h-12zM172 172h36v12h-36zM184 196h24v12h-24z" fill="#172554"></path>
+              <rect x="92" y="92" width="36" height="36" rx="6" fill="#2563EB"></rect>
+              <path d="M104 102l5 5 10-10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted max-w-sm">
+            QR token expires automatically every 15 seconds to prevent screenshot sharing. Geo-fencing (50m) is also enforced.
+          </p>
+
+          <div class="w-full flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-md hover:bg-secondary-hover">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-md">Refresh QR Now</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-danger text-on-danger font-label text-label-md hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">stop_circle</span>
+              <span data-design-text-token="label-md">End Session</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Session Metadata & Live Counters -->
+        <section class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <article class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Students</p>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums mt-1">60</p>
+            </article>
+            <article class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">Present</p>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-success-container tabular-nums mt-1">47</p>
+            </article>
+            <article class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">Pending</p>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-warning-container tabular-nums mt-1">13</p>
+            </article>
+          </div>
+
+          <article class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-3">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Session Details</h2>
+            <div class="grid grid-cols-2 gap-3 text-body-sm">
+              <div><span class="text-on-surface-muted block">Subject</span><span class="font-semibold text-on-surface">CS304 • Operating Systems</span></div>
+              <div><span class="text-on-surface-muted block">Class &amp; Division</span><span class="font-semibold text-on-surface">SY CSE • Div B</span></div>
+              <div><span class="text-on-surface-muted block">Start Time</span><span class="font-mono text-on-surface">11:00 AM</span></div>
+              <div><span class="text-on-surface-muted block">Location</span><span class="text-on-surface">Room LH-206 (50m GPS)</span></div>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+            <header class="px-gutter-lg py-3 border-b border-border flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Recent Student Scans</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Live</span>
+            </header>
+            <div class="divide-y divide-border">
+              <div class="px-gutter-lg py-2.5 flex items-center justify-between">
+                <div><span class="font-mono text-mono-sm text-on-surface-muted mr-2">CSE2451</span><span class="text-body-sm font-semibold text-on-surface">Ananya Sharma</span></div>
+                <span class="font-mono text-mono-sm text-on-success-container">11:04:18 AM • 12m away</span>
+              </div>
+              <div class="px-gutter-lg py-2.5 flex items-center justify-between">
+                <div><span class="font-mono text-mono-sm text-on-surface-muted mr-2">CSE2458</span><span class="text-body-sm font-semibold text-on-surface">Devansh Kulkarni</span></div>
+                <span class="font-mono text-mono-sm text-on-success-container">11:04:05 AM • 18m away</span>
+              </div>
+              <div class="px-gutter-lg py-2.5 flex items-center justify-between">
+                <div><span class="font-mono text-mono-sm text-on-surface-muted mr-2">CSE2462</span><span class="text-body-sm font-semibold text-on-surface">Ishita Verma</span></div>
+                <span class="font-mono text-mono-sm text-on-success-container">11:03:49 AM • 9m away</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
